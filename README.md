@@ -1,6 +1,6 @@
 # Handmade design
 
-A skill for [Claude Code](https://claude.com/claude-code) that designs mobile app screens, landing pages and logo animations that do not look AI-made.
+A design skill for Claude Code and OpenAI Codex. It creates mobile app screens, landing pages and logo animations that do not look AI-made.
 
 You can usually tell when AI made a design. The purple gradient, the three equal cards, "Welcome back, John!", five tabs that would fit any app. Each one is a default that nobody chose. This skill makes Claude choose, and it starts by asking you what you are really making.
 
@@ -46,7 +46,7 @@ One sign alone proves nothing. Three or four together on one screen is what peop
 
 ## Install
 
-You need Claude Code and git.
+### Claude Code
 
 ```bash
 git clone https://github.com/Mina-Mikhail/handmade-design.git ~/.claude/skills/handmade-design
@@ -58,7 +58,34 @@ To use it in one project only, clone it into that project's `.claude/skills/` fo
 
 **Update:** `git -C ~/.claude/skills/handmade-design pull`
 
-**Remove:** delete the `handmade-design` folder from `~/.claude/skills/`
+**Remove:** delete the `handmade-design` folder from `~/.claude/skills/`.
+
+### OpenAI Codex
+
+Codex uses the Agent Skills format. Install the Codex package into your personal skills directory:
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/Mina-Mikhail/handmade-design.git /tmp/handmade-design
+mkdir -p ~/.agents/skills/handmade-design
+cp -R /tmp/handmade-design/codex/. ~/.agents/skills/handmade-design/
+```
+
+For one project only, copy the contents of the repository's `codex/` folder into `<project>/.agents/skills/handmade-design/`.
+
+Then start or refresh Codex and invoke the skill:
+
+```text
+$handmade-design
+```
+
+You can also ask Codex to use `handmade-design` for a design task. Codex can select it automatically when relevant.
+
+**Update:** pull the repository, then copy the updated `codex/` folder over `~/.agents/skills/handmade-design/`.
+
+**Remove:** delete `~/.agents/skills/handmade-design/`.
+
+Codex scans `.agents/skills/` for project skills and `~/.agents/skills/` for personal skills. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills).
 
 ## Use
 
