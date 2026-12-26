@@ -24,14 +24,14 @@ Points 1 and 2 are part of the brainstorm. Point 4 is the approval of the look.
 1. **Get the logo and the place.** Ask for the SVG, and where the animation will play: app launch, website, video or loader. With only a PNG, the logo moves as one piece, because its parts cannot be separated cleanly.
 2. **Find the movement.** What character does the brand have, what should people feel, and what real movement fits it?
 3. **Look for references** on Dribbble (`inspiration.md`).
-4. **Direction, then stop.** Show two or three still frames and wait for the choice.
+4. **Direction, then stop.** Show two or three still frames and wait for the choice, also when the person said "you decide".
 5. **Build with one technique:** draw the line, reveal with a mask, assemble the pieces, or change one shape into another. Not all together.
 6. **Check** the start, middle and end frames, and the smallest size it will be shown at. The last frame must match the real logo exactly.
 7. **Deliver** the animation and a still version for people who turn motion off.
 
 ## Rules for the motion
 
-- Never stretch, skew or squash the logo. Moving, fading, masking and equal scaling are safe.
+- Never stretch, skew or squash the logo. Moving, fading, masking and equal scaling are safe. A part may change shape, like dough rising into a loaf, only when the approved direction says so, and it must end as the exact logo.
 - Keep the logo's empty margin clear while things move.
 - The symbol leads and the name follows. Do not show the finished logo too early.
 - End with a still hold, so people can read it.
