@@ -1,0 +1,123 @@
+# Handmade design
+
+A skill for [Claude Code](https://claude.com/claude-code) that designs mobile app screens, landing pages and logo animations that do not look AI-made.
+
+You can usually tell when AI made a design. The purple gradient, the three equal cards, "Welcome back, John!", five tabs that would fit any app. Each one is a default that nobody chose. This skill makes Claude choose, and it starts by asking you what you are really making.
+
+## What a session looks like
+
+You type:
+
+```
+/handmade-design a home screen for my plant app
+```
+
+Claude does not draw anything yet. It asks one question, something like this:
+
+> If people open it to check whether anything needs water today, I would lead with that and keep everything else small. If they open it to enjoy their collection, it is a different screen. What do you want someone to do in the first few seconds?
+
+Then the work goes in this order:
+
+1. **Brainstorm.** One question at a time, until the answers stop changing the design. You get two or three ways to do it, with what each one costs.
+2. **Brief.** A short text you approve. No screens or code before your yes.
+3. **References.** Real app behaviour from [open-ui](https://github.com/21ar/open-ui) and visual ideas from Dribbble, with links and what was taken from each.
+4. **Direction.** Five lines about how it should look and why. You approve this too.
+5. **Design.** Structure, tokens, then nine passes in a fixed order: spacing, colour, icons, words, type, layout, details, visual, motion.
+6. **Every state.** Empty, loading, error, offline, large text, dark mode.
+7. **Review.** A second agent that did not make the design checks it and reports the problems.
+
+A small, clear request like "make this icon blue" skips all of that and is simply done.
+
+## What it looks for
+
+The skill carries a catalogue of 109 signs that a design was made by AI. For 102 of them it gives a fix and says how strong the sign is. The other 7 are the "second choice" looks that people land on after they remove the first ones. A few examples:
+
+| Sign | Do this instead |
+|---|---|
+| Every row starts with a coloured icon inside a tinted rounded square | A plain icon at a fixed width, or no icon |
+| Three or four equal stat cards at the top, whether or not the numbers matter | One main number, or none |
+| Home, Search, +, Alerts, Profile, whatever the app is | List the real main places first, then use 3 to 5 tabs or none |
+| A headline that fits any product | Use nouns only this product has |
+| Cream background, elegant serif headline, terracotta accent | Fine if the product asks for it. A sign if nobody chose it |
+
+The last row is one of those 7. Removing the purple is not enough if the next look was not chosen either.
+
+One sign alone proves nothing. Three or four together on one screen is what people notice. And if you ask for something on the list, you get it: your words win over every rule here.
+
+## Install
+
+You need Claude Code and git.
+
+```bash
+git clone https://github.com/Mina-Mikhail/handmade-design.git ~/.claude/skills/handmade-design
+```
+
+Start a new Claude Code session and type `/handmade-design`.
+
+To use it in one project only, clone it into that project's `.claude/skills/` folder instead.
+
+**Update:** `git -C ~/.claude/skills/handmade-design pull`
+
+**Remove:** delete the `handmade-design` folder from `~/.claude/skills/`
+
+## Use
+
+Call it by name, or describe what you need. Claude can also start it by itself when a request is about design.
+
+```
+/handmade-design a landing page for my pottery classes
+/handmade-design review this screen, does it look AI-made?
+/handmade-design redesign our settings screen, people cannot find anything
+/handmade-design animate our logo for the app launch
+```
+
+It works in the language you write in. It has rules for Arabic, Hebrew and other scripts, including mirrored layouts.
+
+## What is inside
+
+| File | What it holds |
+|---|---|
+| `SKILL.md` | The whole process, from the first question to the final report |
+| `references/signs.md` | The 109 signs: mobile apps, landing pages, and both |
+| `references/quality-rules.md` | 38 quality rules, a token checklist, chart choices, and what 15 product types need |
+| `references/app.md` | What feels native on iOS and on Android, and searches to find problems in Swift and Kotlin code |
+| `references/landing-page.md` | Page structure, copy, launch checks and speed |
+| `references/inspiration.md` | How to use open-ui and Dribbble without copying |
+| `references/logo-animation.md` | Logo motion, and which file each platform needs |
+| `references/decisions.md` | What to do when design rules disagree, and other scripts |
+| `references/builder-check.md` | A fresh reader checks the brief before you approve it |
+| `agents/ui-designer.md` | Proposes the look and designs the screens |
+| `agents/ui-ux-designer.md` | Reviews the result and changes nothing |
+| `agents/frontend-developer.md` | Builds landing pages in code |
+
+Claude reads the reference files only when a step needs them.
+
+## Optional helpers
+
+None of these are required. If one is missing, Claude tells you and continues without it.
+
+| Helper | What it adds |
+|---|---|
+| Claude in Chrome | Opens Dribbble shots, so Claude sees the real picture and not only its title |
+| Figma tools | Design in Figma instead of code |
+| `logo-animation`, `wiggle`, `text-to-lottie`, `claude-motion-studio` | Lottie, GIF and video versions of a logo animation. The web version needs none of them |
+
+## Limits
+
+- It asks questions first, every time. If you want a screen in one message with no conversation, this is the wrong skill.
+- The full process with three agents uses more time and tokens than a single prompt. Small jobs do not use the agents.
+- The signs come from reading other design skills and comparing them. They are design judgement, not a scientific study.
+- Apple, Google and Material guidance changes. The skill tells Claude to check the current pages before it relies on an exact size.
+- It does not replace testing with real people. It tells you which checks it did not do.
+
+## Credits
+
+This skill was made by studying the work of other people and deciding what to keep where they disagree. The main ones are `unslop` by Damir Sokolovsky, `mobile-taste` by Draftbit, `frontend-design` by Anthropic, `landing-page-design` by Elaya, `mobile-design` by VUDOVN, `ui-ux-pro-max` by Next Level Builder, `brainstorming` by Jesse Vincent, and the agents from `claude-code-templates` by Daniel Ávila, one of them written by Madina Gbotoe.
+
+The full list, with links, licences and what changed, is in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Licence
+
+[MIT](LICENSE), by [Mina Mikhail](https://github.com/Mina-Mikhail).
+
+Two parts have their own licence, CC BY 4.0: `agents/ui-ux-designer.md`, and the material adapted from `unslop`. You can use, change and share them, also in paid work, if you keep the credit. Details are in [THIRD-PARTY.md](THIRD-PARTY.md).
