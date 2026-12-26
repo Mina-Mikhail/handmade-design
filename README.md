@@ -12,7 +12,7 @@ You type:
 /handmade-design a home screen for my plant app
 ```
 
-Claude does not draw anything yet. It asks one question, something like this:
+The agent does not draw anything yet. It asks one question, something like this:
 
 > If people open it to check whether anything needs water today, I would lead with that and keep everything else small. If they open it to enjoy their collection, it is a different screen. What do you want someone to do in the first few seconds?
 
@@ -62,7 +62,7 @@ To use it in one project only, clone it into that project's `.claude/skills/` fo
 
 ### OpenAI Codex
 
-Codex uses the Agent Skills format. Install the Codex package into your personal skills directory:
+Codex uses the Agent Skills format. The `codex/` folder packages the same canonical `SKILL.md` and references with a Codex-specific execution adapter. Install it into your personal skills directory:
 
 ```bash
 mkdir -p ~/.agents/skills
@@ -89,7 +89,7 @@ Codex scans `.agents/skills/` for project skills and `~/.agents/skills/` for per
 
 ## Use
 
-Call it by name, or describe what you need. Claude can also start it by itself when a request is about design.
+Call it by name, or describe what you need. Claude Code and Codex can also select it automatically when a request is about design.
 
 ```
 /handmade-design a landing page for my pottery classes
@@ -104,7 +104,9 @@ It works in the language you write in. It has rules for Arabic, Hebrew and other
 
 | File | What it holds |
 |---|---|
-| `SKILL.md` | The whole process, from the first question to the final report |
+| `SKILL.md` | The single canonical design workflow, from the first question to the final report |
+| `HOST.md` | Claude Code installation, tools and specialist delegation |
+| `codex/HOST.md` | Codex installation, tools and specialist delegation |
 | `references/signs.md` | The 109 signs: mobile apps, landing pages, and both |
 | `references/quality-rules.md` | 38 quality rules, a token checklist, chart choices, and what 15 product types need |
 | `references/app.md` | What feels native on iOS and on Android, and searches to find problems in Swift and Kotlin code |
@@ -117,11 +119,11 @@ It works in the language you write in. It has rules for Arabic, Hebrew and other
 | `agents/ui-ux-designer.md` | Reviews the result and changes nothing |
 | `agents/frontend-developer.md` | Builds landing pages in code |
 
-Claude reads the reference files only when a step needs them.
+The canonical `SKILL.md` defines the workflow for every supported environment. `HOST.md` contains Claude Code execution instructions. The `codex/HOST.md` file contains Codex execution instructions. These adapters explain tool usage and delegation only; they do not define a second workflow.
 
 ## Optional helpers
 
-None of these are required. If one is missing, Claude tells you and continues without it.
+None of these are required. If one is missing, the agent tells you and continues without it.
 
 | Helper | What it adds |
 |---|---|
@@ -134,7 +136,7 @@ None of these are required. If one is missing, Claude tells you and continues wi
 - It asks questions first, every time. If you want a screen in one message with no conversation, this is the wrong skill.
 - The full process with three agents uses more time and tokens than a single prompt. Small jobs do not use the agents.
 - The signs come from reading other design skills and comparing them. They are design judgement, not a scientific study.
-- Apple, Google and Material guidance changes. The skill tells Claude to check the current pages before it relies on an exact size.
+- Apple, Google and Material guidance changes. The skill requires the agent to check current official platform guidance before relying on exact sizes.
 - It does not replace testing with real people. It tells you which checks it did not do.
 
 ## Credits
