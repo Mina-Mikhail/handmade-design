@@ -11,7 +11,7 @@ Each one has its own job. Check which are installed, use those, and tell the per
 | `logo-animation` | First, if installed. The choice of technique, and the web version (SVG in one HTML file) |
 | `wiggle` | The study of the logo's parts. Also a logo that exists only as PNG or JPG, GIF and MP4 files, and the loop check |
 | `text-to-lottie` | A Lottie file for an app or a website, made from the SVG |
-| `claude-motion-studio` | Video: intro, outro, sound, 3D. Also the final quality check |
+| `claude-motion-studio` (Claude Code only) | Video: intro, outro, sound, 3D. Also the final quality check |
 
 With none of them, you can still make the web version: one HTML file with the SVG and CSS.
 
@@ -66,4 +66,4 @@ Check first, and ask before you download or install anything.
 | Web, SVG in one HTML file | Nothing. A browser to check the frames |
 | Lottie with `text-to-lottie` | Node, and its player project |
 | GIF or MP4 with `wiggle` | Python with `lottie`, `pycairo` and `imageio`, and the Cairo library |
-| Video with `claude-motion-studio` | Node, ffmpeg and a Remotion project |
+| Video with `claude-motion-studio` (Claude Code only) | Node, ffmpeg and a Remotion project |
