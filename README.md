@@ -2,7 +2,7 @@
 
 A design skill for Claude Code and OpenAI Codex. It creates mobile app screens, landing pages and logo animations that do not look AI-made.
 
-You can usually tell when AI made a design. The purple gradient, the three equal cards, "Welcome back, John!", five tabs that would fit any app. Each one is a default that nobody chose. This skill makes Claude choose, and it starts by asking you what you are really making.
+You can usually tell when AI made a design. The purple gradient, the three equal cards, "Welcome back, John!", five tabs that would fit any app. Each one is a default that nobody chose. This skill helps the agent make deliberate choices, and it starts by asking what you are really making.
 
 ## What a session looks like
 
