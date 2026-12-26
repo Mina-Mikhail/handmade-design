@@ -6,7 +6,7 @@ The goal is to find the places where a designer would have to guess, while the p
 
 ## 1. Get a fresh reader
 
-Start a general subagent with this prompt. In Codex, delegate a subagent using this prompt; in Claude Code, start a general subagent. Fill in the job and the path, and add nothing from the conversation. If subagents are not available, read the brief yourself as that person and ignore what you know from the chat.
+Start a general subagent with this prompt. In Codex, delegate a subagent using this prompt; in Claude Code, start a general subagent. In Codex, delegate a subagent using this prompt; in Claude Code, start a general subagent. Fill in the job and the path, and add nothing from the conversation. If subagents are not available, read the brief yourself as that person and ignore what you know from the chat.
 
 ```
 You are a talented [JOB, for example "mobile app designer" or "landing page designer"].
