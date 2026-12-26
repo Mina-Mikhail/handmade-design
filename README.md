@@ -44,6 +44,33 @@ The last row is one of those 7. Removing the purple is not enough if the next lo
 
 One sign alone proves nothing. Three or four together on one screen is what people notice. And if you ask for something on the list, you get it: your words win over every rule here.
 
+## New architecture
+
+The project now uses one canonical design workflow and separate execution adapters for Claude Code and Codex.
+
+```text
+handmade-design/
+├── SKILL.md                 # Canonical design workflow
+├── HOST.md                  # Claude Code execution adapter
+├── references/              # Shared design knowledge
+├── agents/                  # Shared specialist role definitions
+└── codex/
+    ├── SKILL.md             # Synced copy of the canonical workflow
+    ├── HOST.md              # Codex execution adapter
+    ├── references/          # Shared references, packaged for Codex
+    └── agents/
+        └── codex/           # Codex-specific specialist prompts
+```
+
+### How it works
+
+1. **One workflow.** The root `SKILL.md` is the source of truth for the design process. It defines the questions, brief, references, visual direction, design passes, states, review and final checks.
+2. **Separate adapters.** `HOST.md` explains how Claude Code runs that workflow. `codex/HOST.md` explains how Codex runs it, including skill discovery, tools and specialist delegation.
+3. **Shared design knowledge.** Both environments use the same design references and core specialist responsibilities. Host-specific prompts stay in their own adapter package.
+4. **No workflow forks.** Changes to the design process belong in the canonical `SKILL.md`. Keep `codex/SKILL.md` synchronized with it. Only change an adapter when an environment's execution requirements change.
+
+This keeps design decisions consistent across environments while allowing each agent to use its own tools and delegation model.
+
 ## Install
 
 ### Claude Code
