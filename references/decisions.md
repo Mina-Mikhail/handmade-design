@@ -58,7 +58,7 @@
 
 ## Parts of other tools not to use
 
-You may have these skills installed. Each one is useful for some things. These parts are not, based on tests in December 2026. Newer versions may differ. These observations concern the referenced tools, not Codex itself.
+You may have these skills installed. Each one is useful for some things. These parts are not, based on tests in December 2026. Newer versions may differ. These observations concern the referenced skills and scripts, not the host environment itself.
 
 | Part | Why | Instead |
 |---|---|---|

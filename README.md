@@ -1,6 +1,6 @@
 # Handmade design
 
-A design skill for Claude Code and OpenAI Codex. It creates mobile app screens, landing pages and logo animations that do not look AI-made.
+A design skill for Claude Code, OpenAI Codex and Google Antigravity. It creates mobile app screens, landing pages and logo animations that do not look AI-made.
 
 You can usually tell when AI made a design. The purple gradient, the three equal cards, "Welcome back, John!", five tabs that would fit any app. Each one is a default that nobody chose. This skill helps the agent make deliberate choices, and it starts by asking what you are really making.
 
@@ -46,28 +46,34 @@ One sign alone proves nothing. Three or four together on one screen is what peop
 
 ## New architecture
 
-The project now uses one canonical design workflow and separate execution adapters for Claude Code and Codex.
+The project uses one canonical design workflow and separate execution adapters for Claude Code, OpenAI Codex and Google Antigravity.
 
 ```text
 handmade-design/
-├── SKILL.md                 # Canonical design workflow
-├── HOST.md                  # Claude Code execution adapter
-├── references/              # Shared design knowledge
-├── agents/                  # Shared specialist role definitions
-└── codex/
-    ├── SKILL.md             # Synced copy of the canonical workflow
-    ├── HOST.md              # Codex execution adapter
-    ├── references/          # Shared references, packaged for Codex
+├── SKILL.md                     # Canonical design workflow
+├── HOST.md                      # Claude Code execution adapter
+├── references/                  # Shared design knowledge
+├── agents/                      # Shared specialist role definitions
+├── codex/
+│   ├── SKILL.md                 # Synced copy of the canonical workflow
+│   ├── HOST.md                  # Codex execution adapter
+│   ├── references/              # Shared references, packaged for Codex
+│   └── agents/
+│       └── codex/               # Codex-specific specialist prompts
+└── antigravity/
+    ├── SKILL.md                 # Synced copy of the canonical workflow
+    ├── HOST.md                  # Antigravity execution adapter
+    ├── references/              # Shared references, packaged for Antigravity
     └── agents/
-        └── codex/           # Codex-specific specialist prompts
+        └── antigravity/         # Antigravity-specific specialist prompts
 ```
 
 ### How it works
 
 1. **One workflow.** The root `SKILL.md` is the source of truth for the design process. It defines the questions, brief, references, visual direction, design passes, states, review and final checks.
-2. **Separate adapters.** `HOST.md` explains how Claude Code runs that workflow. `codex/HOST.md` explains how Codex runs it, including skill discovery, tools and specialist delegation.
-3. **Shared design knowledge.** Both environments use the same design references and core specialist responsibilities. Host-specific prompts stay in their own adapter package.
-4. **No workflow forks.** Changes to the design process belong in the canonical `SKILL.md`. Keep `codex/SKILL.md` synchronized with it. Only change an adapter when an environment's execution requirements change.
+2. **Separate adapters.** `HOST.md` explains how Claude Code runs that workflow. `codex/HOST.md` explains how Codex runs it, and `antigravity/HOST.md` explains how Google Antigravity runs it, including skill discovery, tools and specialist delegation.
+3. **Shared design knowledge.** All three environments use the same design references and core specialist responsibilities. Host-specific prompts stay in their own adapter package.
+4. **No workflow forks.** Changes to the design process belong in the canonical `SKILL.md`. Keep `codex/SKILL.md` and `antigravity/SKILL.md` (along with their packaged `references/` and shared `agents/*.md`) synchronized with root. Only change an adapter when an environment's execution requirements change.
 
 This keeps design decisions consistent across environments while allowing each agent to use its own tools and delegation model.
 
@@ -114,9 +120,37 @@ You can also ask Codex to use `handmade-design` for a design task. Codex can sel
 
 Codex scans `.agents/skills/` for project skills and `~/.agents/skills/` for personal skills. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills).
 
+### Google Antigravity
+
+Antigravity also uses the Agent Skills format. The `antigravity/` folder packages the same canonical `SKILL.md`, shared references and canonical agents with an Antigravity-specific execution adapter. Install it into your personal Antigravity skills directory (works across Antigravity App, CLI and IDE, and takes precedence over `~/.agents/skills/` if you also have Codex installed):
+
+```bash
+mkdir -p ~/.gemini/config/skills/handmade-design
+git clone https://github.com/Mina-Mikhail/handmade-design.git /tmp/handmade-design
+cp -R /tmp/handmade-design/antigravity/. ~/.gemini/config/skills/handmade-design/
+```
+
+For one project only (and for automatic loading in Antigravity Remote Agents when committed to an attached GitHub repository), copy the contents of `antigravity/` into `<project>/.agents/skills/handmade-design/`. If the same repository already keeps the Codex package in `.agents/skills/handmade-design/`, keep `antigravity/` elsewhere in the repository and register it in `.agents/skills.json`, or use the personal `~/.gemini/config/skills/handmade-design/` install.
+
+For personal use in Antigravity Web, Mobile or Remote Agents without a repository install, upload the `antigravity/` folder under **Plugins > Skills**.
+
+Then invoke the skill in Antigravity:
+
+```text
+/handmade-design
+```
+
+You can also describe a design task without naming the skill; Antigravity activates it automatically when relevant.
+
+**Update:** pull the repository, copy the updated `antigravity/` folder over `~/.gemini/config/skills/handmade-design/`, and in Antigravity CLI run `/skills reload` (or start a new conversation).
+
+**Remove:** delete `~/.gemini/config/skills/handmade-design/`.
+
+See the [Antigravity Agent Skills documentation](https://antigravity.google/docs/skills/).
+
 ## Use
 
-Call it by name, or describe what you need. Claude Code and Codex can also select it automatically when a request is about design.
+Call it by name, or describe what you need. Claude Code, Codex and Antigravity can also select it automatically when a request is about design.
 
 ```
 /handmade-design a landing page for my pottery classes
@@ -134,6 +168,7 @@ It works in the language you write in. It has rules for Arabic, Hebrew and other
 | `SKILL.md` | The single canonical design workflow, from the first question to the final report |
 | `HOST.md` | Claude Code installation, tools and specialist delegation |
 | `codex/HOST.md` | Codex installation, tools and specialist delegation |
+| `antigravity/HOST.md` | Google Antigravity installation, tools and specialist delegation |
 | `references/signs.md` | The 109 signs: mobile apps, landing pages, and both |
 | `references/quality-rules.md` | 38 quality rules, a token checklist, chart choices, and what 15 product types need |
 | `references/app.md` | What feels native on iOS and on Android, and searches to find problems in Swift and Kotlin code |
@@ -146,7 +181,7 @@ It works in the language you write in. It has rules for Arabic, Hebrew and other
 | `agents/ui-ux-designer.md` | Reviews the result and changes nothing |
 | `agents/frontend-developer.md` | Builds landing pages in code |
 
-The canonical `SKILL.md` defines the workflow for every supported environment. `HOST.md` contains Claude Code execution instructions. The `codex/HOST.md` file contains Codex execution instructions. These adapters explain tool usage and delegation only; they do not define a second workflow.
+The canonical `SKILL.md` defines the workflow for every supported environment. `HOST.md` contains Claude Code execution instructions, `codex/HOST.md` contains Codex execution instructions, and `antigravity/HOST.md` contains Google Antigravity execution instructions. These adapters explain tool usage and delegation only; they do not define a second workflow.
 
 ## Optional helpers
 
@@ -154,7 +189,7 @@ None of these are required. If one is missing, the agent tells you and continues
 
 | Helper | What it adds |
 |---|---|
-| Claude in Chrome | Opens Dribbble shots, so Claude sees the real picture and not only its title |
+| Browser access (Claude in Chrome, Antigravity `browser` / `/browser`, or a connected browser tool in Codex) | Opens Dribbble shots and checks rendered pages, so the agent sees the real picture and not only titles |
 | Figma tools | Design in Figma instead of code |
 | `logo-animation`, `wiggle`, `text-to-lottie`, `claude-motion-studio` | Lottie, GIF and video versions of a logo animation. The web version needs none of them |
 
