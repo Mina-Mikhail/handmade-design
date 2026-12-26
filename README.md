@@ -44,6 +44,57 @@ The last row is one of those 7. Removing the purple is not enough if the next lo
 
 One sign alone proves nothing. Three or four together on one screen is what people notice. And if you ask for something on the list, you get it: your words win over every rule here.
 
+## Test results
+
+Tested on 26 and 27 December 2026 in Claude Code, with Claude Sonnet 5.6. Each test ran in its own session, and Claude also played the customer. The businesses are invented. Most tests ran once and no outside person judged the designs, so this shows how the skill behaves. It does not prove that people prefer the result.
+
+### An app screen
+
+The first screen was made to look AI-made on purpose. The customer said that students open the app to see how much they can still spend this week.
+
+![A budgeting app before and after. Before: purple gradient, "Welcome back, John!", four equal cards and emoji icons. After: the amount left this week, a bar with the seven days, four categories and one button, also shown over budget and in dark mode.](docs/test-results/app-redesign.png)
+
+### A landing page, made twice
+
+Two separate sessions worked from the same approved brief and arrived at different looks. A third session, which stopped after its proposal, suggested deep blue again, so a new session does not guarantee a new look. Neither page invents a review, a photo or a number of customers.
+
+![Two landing pages for the same pottery class, each on a wide screen and on a phone. The first is pale grey with drawn pots and a blue-green button. The second is deep blue with six pottery wheels seen from above.](docs/test-results/landing-pages.png)
+
+The second page has a weak point: on a wide screen it leaves a lot of empty space beside the questions.
+
+### A logo animation
+
+![Six moments of a two-second logo animation. A flat mound of dough rises into a loaf, three cuts open, and the name Crumb fades in.](docs/test-results/logo-animation.png)
+
+In Chrome, the last frame matches the original logo pixel for pixel. The name is still text and not shapes, because the test session was not allowed to run the script that converts it.
+
+### What was checked
+
+| What should happen | Result |
+|---|---|
+| It starts for a design request that does not name it | Failed at first, because a general brainstorming skill started instead. Fixed, then passed |
+| It asks one question before it draws anything | Passed |
+| It answers in the language of the request | Passed with Arabic |
+| It waits for a yes before it builds | The landing page passed. The app screen and the logo failed when the customer said "you decide the rest". Fixed, then both passed with the same words |
+| It starts the three agents for a landing page | At first only the reviewer started. Fixed, then all three started in the right order |
+| The reviewer reports and changes nothing | Passed |
+| The problems it finds are fixed and checked a second time | Passed |
+| It finds app examples in open-ui | A search by subject found nothing. The instructions were corrected, and the next test found and read two guides |
+| "Make this icon blue" is simply done | Passed |
+| A review request changes nothing | Passed |
+| It says what it could not check | Passed. The test sessions could not open Dribbble pictures, and every report said so |
+
+The pictures come from tests made before the workflow was split into `SKILL.md` and `HOST.md`. Three checks were repeated after the split, and all three passed: starting without the skill's name, waiting for a yes after "you decide the rest", and starting the designer as a real agent.
+
+### Not tested
+
+- A complete landing page after the split. Only the designer step was repeated
+- Real phones, Safari, Firefox, screen readers, and real users
+- Native Swift or Kotlin code, and designs in Figma
+- Lottie, GIF and video versions of a logo animation
+- A complete design in Arabic, from the first question to the last check
+- The Codex and Antigravity packages, and other Claude models
+
 ## New architecture
 
 The project uses one canonical design workflow and separate execution adapters for Claude Code, OpenAI Codex and Google Antigravity.
