@@ -192,26 +192,41 @@ They are part of this skill, so starting them at these steps is what the person 
 | `agents/ui-ux-designer.md` | Apps and landing pages | Independent reviewer for steps 8 and 9, and for the audit of an existing design. Reports only |
 | `agents/frontend-developer.md` | Landing pages built in code | Builds the page after the look is approved, one section at a time |
 
-**How to start one.** Claude Code does not find agents inside a skill folder by itself. Start a general subagent and give it, in this order:
+**How to start one in Claude Code.** Claude Code does not find agents inside a skill folder by itself. Start a general subagent and give it, in this order:
 1. The full path of its agent file, with "read this file first and work in this role".
 2. The approved brief, the approved look and the tokens. It cannot see this chat.
 3. The full paths of the reference files for its step, plus `references/signs.md`. For `ui-designer`, also this file, for steps 4 to 7.
 4. The exact task, and where to save the result.
 5. For `ui-ux-designer`: "Do not edit or create files", plus screenshots of the design, because it has no browser.
 
+**How to start one in Codex.** Codex can delegate to subagents when the current session supports them. Read the matching file under `agents/codex/` and use its role as the subagent prompt. Include the approved brief, approved look, tokens, exact task, output path, and only the references needed for that task. Treat the subagent as an independent worker: it does not inherit the full conversation unless you pass the relevant context. If subagents are unavailable or delegation is disabled, perform the role yourself using the same agent file as a checklist.
+
 **Rules for working with them**
 - All talking stays in the main chat. If an agent has a question, it returns it and you ask the person. An agent never approves anything.
 - The one who designs does not judge. Do not tell the reviewer what you think of the design.
 - One review, the fixes, one second check. Then show the result and anything still open.
 - Small jobs and small fixes do not need agents. Each one costs time and tokens.
-- If subagents are not available, read the agent's file and do that role yourself.
+- If subagents are not available, read the corresponding agent file and do that role yourself.
 - For a Figma design, use the Figma tools in the main chat. `frontend-developer` is not used.
 - None of them writes native iOS or Android code. Do that in the main chat with `references/app.md`.
 
 ## If something is missing
 
-Tell the person what is missing and continue with what is there. Chrome, Figma tools, open-ui, and the animation skills are helpful but not required. Ask before downloading or installing anything.
+Tell the person what is missing and continue with what is there. A browser, Figma tools, open-ui, and the animation skills are helpful but not required. Their availability depends on the host. Do not assume Claude-specific tools exist in Codex; use available browser, MCP, or image-generation tools, and state what could not be accessed. Ask before downloading or installing anything.
 
 ## The final report
 
 Keep it short: what was made, the decisions that shaped it, what the reviewer found and what changed, what you did **not** check, and what is still open. Report a check only if you really ran it. An honest "not tested on a phone" is more useful than a tick that is not true.
+
+
+## Codex compatibility
+
+This skill uses the Agent Skills format and works in Codex without a separate rewrite of its design workflow.
+
+- Install it as a user skill at `~/.agents/skills/handmade-design/`, or inside a project at `<project>/.agents/skills/handmade-design/`.
+- In Codex, invoke it explicitly with `$handmade-design`. Codex may also select it automatically when the request matches its description.
+- Codex discovers skills from `.agents/skills/` and loads the full `SKILL.md` after selection. Keep supporting files beside it so relative references continue to work.
+- Codex subagents do not use Claude Code's `.claude/agents/` format. This repository includes Codex role prompts in `agents/codex/`; use them when delegating. If subagents are unavailable, perform the role in the main session.
+- The canonical instructions remain in the root `SKILL.md`. The Codex package mirrors that file and the supporting `references/` and `agents/` directories.
+
+The Codex installation commands are in the README. See the current [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills) for discovery and invocation details.
