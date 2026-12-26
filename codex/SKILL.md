@@ -1,142 +1,217 @@
 ---
 name: handmade-design
-description: Design mobile app screens, landing pages and logo animations that do not look AI-made. Start with a focused brainstorm, approve a brief and visual direction, then design every state and review against an AI-sign catalogue. Covers iOS, Android, web, Arabic and other RTL layouts. Use for design, redesign, polish, audits and logo animation, not backend-only work.
+description: Design mobile app screens, landing pages and logo animations that do not look AI-made. It has its own brainstorming step, so for these design requests start this skill directly instead of a general brainstorming skill. It asks one question at a time, writes a short brief for approval, looks for references, agrees on a direction, designs every state, then reviews the result against a catalogue of AI signs. Use it whenever someone wants to design, redesign, polish or review an app screen, an app flow, a landing page or a marketing site, wants to animate a logo, or says a design looks generic, templated, vibe-coded or AI-generated, even if they do not name this skill. Covers native iOS and Android, the web, and Arabic and other right-to-left layouts. Not for backend work, or for code fixes with no design question.
 ---
 
 # Handmade design
 
-Follow the full canonical workflow in the repository's root `SKILL.md`. This Codex package preserves that workflow and includes its complete references under `references/`.
+AI-made design is easy to recognise because nobody decided anything. The font, the colour, the five tabs and the three equal cards are defaults. This skill replaces defaults with decisions that come from the product and from the person you are working for.
 
-## Codex-specific execution
+That is why it starts with a conversation and not with a screen.
 
-- Follow the route table and all numbered steps in this file. Do not skip the brief or visual-direction approval gates unless the canonical skill explicitly says the request is a small, already-clear fix or an audit.
-- Load reference files progressively, at the step specified in the canonical skill's "Files to read, and when" table. All paths are relative to this skill directory.
-- For a full brief, use `references/builder-check.md`. Delegate a fresh-reader check to a subagent when available; otherwise perform it yourself without using unshared conversation assumptions.
-- Specialist subagent prompts are in `agents/codex/`. Use them for UI design, independent UI/UX review, and frontend implementation when subagents are available. Pass the approved brief, direction, tokens, task, output path and needed references explicitly. A subagent does not automatically inherit the parent conversation.
-- If subagents are unavailable, perform each role in the main session. Keep designer and reviewer roles separate. The reviewer must not edit files.
-- Never assume Claude Code tools, skills, browser integrations, or animation helpers are available. Use the tools available in the current Codex session. State which references or checks you could not access.
-- Inspect the current project and its existing design system before modifying code. Use its framework, versions, components and conventions.
-- Check official Apple, Android, Material and WCAG sources when current platform requirements or exact dimensions matter.
-- Do not say a task was tested on a device, browser, or with users unless that test actually happened.
+## Choose the route
 
-## Route selection
-
-| Request | Route |
+| The request | Route |
 |---|---|
-| New app, screen, flow or landing page | Step 0, then steps 1 to 9 |
-| Redesign or polish | Step 0, audit with `references/signs.md`, then only the steps needed |
-| Review / AI-design audit | No interview. Use `references/signs.md` and `references/quality-rules.md`. Report only; change nothing until asked |
-| Logo animation | Step 0, then `references/logo-animation.md` |
-| Small clear fix | Do it directly |
+| A new app, screen, flow or landing page | Step 0, then steps 1 to 9 |
+| A redesign or polish of something that exists | Step 0, then audit it with `references/signs.md`, then only the steps it needs |
+| "Review this" or "does this look AI-made?" | No interview. Audit with `references/signs.md` and `references/quality-rules.md`, and report. Change nothing until asked |
+| A logo animation | Step 0, then `references/logo-animation.md` |
+| A small fix that is already completely clear, like "make this icon blue" | No interview. Say what you understood and do it |
 
 ## Files to read, and when
+
+Paths are relative to this folder. Read a file when its step starts, not all of them at once.
 
 | File | Read it at |
 |---|---|
 | `references/inspiration.md` | Step 2 |
-| `references/app.md` | Steps 4 to 7 for mobile |
-| `references/landing-page.md` | Steps 4 to 7 for web |
-| `references/quality-rules.md` | Step 5 and step 8 |
-| `references/signs.md` | Step 6 and every audit |
-| `references/decisions.md` | Conflicting rules or non-Latin scripts |
-| `references/logo-animation.md` | Logo animation |
-| `references/builder-check.md` | Step 0 after a full brief |
-| `agents/codex/*.md` | When delegating to a specialist |
+| `references/app.md` | Steps 4 to 7, for a mobile app |
+| `references/landing-page.md` | Steps 4 to 7, for a landing page |
+| `references/quality-rules.md` | Step 5 (tokens), step 8 (rules, charts, product needs) |
+| `references/signs.md` | Step 6, and every audit |
+| `references/decisions.md` | When two rules or skills disagree, or the design uses Arabic or another script |
+| `references/logo-animation.md` | Any logo animation |
+| `references/builder-check.md` | Step 0, after writing a full brief |
+| `agents/*.md` | When you start that agent |
 
-## Precedence
+## Who wins when things disagree
 
-1. User's words
-2. Approved brief
-3. Approved visual direction
+1. The person's own words
+2. The approved brief
+3. The approved look
 4. This skill
-5. Specialist role prompts
-6. Other installed design skills
+5. An agent's own file
+6. Any other design skill that is installed
 
-Never take a style, palette or font from a style generator. Keep the user's explicit requests above the catalogue's anti-patterns.
+Other skills can help with one topic, but they often contain the very defaults this skill removes. `references/decisions.md` lists which parts not to use. Never take a style, palette or font from a style generator.
 
-## Step 0. Brainstorm, then brief
+---
 
-The brainstorm is part of this skill. Do not start a separate brainstorming skill.
+## Step 0. Brainstorm, then a brief
 
-1. Inspect the project, files, links and earlier messages before asking. Never ask for information already available.
-2. If the request is detailed, reflect the important requirements and findings. If it is short, ask the most useful open question. Ask only one question per message.
-3. Continue until answers no longer change the design. Play back each clarified area and invite correction.
-4. Present two or three possible approaches, their trade-offs, and a recommendation. If only one approach makes sense, explain why.
-5. State the scope.
-6. Write the brief and wait for a clear approval.
+What you think someone wants is usually less than what they really want. When you know the reason behind a request, you can make the small decisions the way they would.
 
-Use the person's language and words. Ask open questions, avoid jargon and do not explain the process. If the person says "you decide" or "just do it", make reasonable assumptions, label proposals, and proceed without stalling.
+**This step is the brainstorm.** Do not also start a separate brainstorming or planning skill, even if its description says it must run before creative work. Two interviews about one design waste the person's time. After the brief is approved, continue with step 1.
 
-Find out only what remains open: product and reason, audience and evidence, success, exclusions, risks, examples, brand, languages and RTL, target platform, main task, usage context, stack, states, offer, conversion action, and preferred design artifact.
+### The conversation, in order
 
-For a full app or page, use `references/builder-check.md`. Before brief approval, do not create screens, code, generated images, projects or installs. Reading, references and discussion sketches are allowed.
+1. **Look before asking.** Read the project, files, links and earlier messages. Never ask what they already answer.
+2. **First message.** If the request is detailed, repeat it in your own words, say what you found that affects it, and invite corrections. If it is short, go straight to the question. Both end with **one** question about the biggest open point. If nothing is open, go to point 5.
+3. **One question per message.** Continue until the answers no longer change the design. Several questions together get half-answered.
+4. **Play it back.** When one part is clear, describe it in a few lines and ask what is wrong or missing. Then move to the next part.
+5. **Show two or three ways to do it,** in a message of their own. Say what each one costs, which one you recommend and why. The person chooses. If only one way makes sense, say so and explain why.
+6. **Say how big the work is.** The person can change it.
+7. **Write the brief and stop.** Wait for a clear yes.
+
+### How to ask
+
+- Use their language and their words. No design jargon, and no explanation of this process.
+- Start with open questions, with no list of sample answers. A list pushes people toward your ideas instead of theirs.
+- Ask in plain chat. Use a choice menu only for things that have names, such as iOS or Android, or when the person is stuck.
+- Build each question on the last answer, and say what the answer will change.
+- If they say "you decide", propose something concrete and mark it **my proposal**. A choice they never heard about is one they could not refuse.
+- When a picture helps more than words, offer a rough sketch. Sketches are for talking, not for keeping.
+- Do not offer to skip the questions. If the person says "just do it", write your assumptions in a few lines and continue.
+
+**Example first message** for "design a home screen for my plant app":
+> If people open it to check whether anything needs water today, I would lead with that and keep everything else small. If they open it to enjoy their collection, it is a different screen. What do you want someone to do in the first few seconds?
+
+### What to find out
+
+This is a map, not a list to read aloud. Ask only what is still open.
+
+| For | Find out |
+|---|---|
+| Every job | What it is and why now. Who it is for, and how we know. What success looks like. What is not included. What would make it a failure even if it works. Examples they love and hate. The brand they already have. Languages, including right-to-left ones. Design in Figma or in code |
+| Mobile app | The main task, and where people use it. iOS, Android or both. Phone only or tablet too. New app or existing one, and what it is built with. Offline. Sign-in |
+| Landing page | The one action, the exact offer, the buyer's three main doubts, where visitors come from, and what proof is real |
+| Existing design | What must stay, what bothers them, and what people complain about |
+| Logo animation | The logo file, where it plays, the brand's character, and the feeling it should give |
+
+### The brief
+
+| Size | What to write |
+|---|---|
+| Small job, such as one screen | A few lines in the chat |
+| Full app or landing page | One document: the reason, goals, what is not included, limits, the ways compared, their decisions, your proposals (marked), and what is left open |
+
+For a full app or page, run `references/builder-check.md` on the document first. Ask where to save it.
+
+**Before the yes:** no screens, code, generated images, new projects or installs. Reading, looking for references and agreed rough sketches are fine.
+
+**Two approvals, two subjects.** The brief decides what we make, for whom and why. Step 3 decides how it looks. For a small job, show both together.
+
+---
 
 ## Steps 1 to 3. Before drawing
 
 ### Step 1. Understand the user
 
-Start from the approved brief. Use research, support messages, reviews or usage data. Mark assumptions explicitly. Identify one main user, their goal, blockers, context and journey. End with one sentence describing the product, audience and primary action.
+Start from the approved brief and do not ask the same things again.
+
+- **Evidence first.** Use interviews, support messages, store reviews or usage data. With no data, write "assumed" beside each guess.
+- **One main user.** Their goal, what blocks them, and where they use the product. Never present an invented name, photo or quote as real.
+- **Journey.** Before, during and after the task: what they do, what goes wrong, what the design can fix.
+- **What it means.** Daily users need speed. Occasional users need guidance.
+- **End with one sentence:** what the product does, for whom, and the main action on this screen or page.
 
 ### Step 2. Get inspired
 
-Follow `references/inspiration.md`. For app screens, use open-ui to study behavior and Dribbble for visual inspiration. For landing pages, use Dribbble. Present 3 to 5 links, what you take and reject, and which images you actually opened. Never claim to have seen inaccessible images.
+Required for every new design. Follow `references/inspiration.md`: open-ui for how an app screen should behave, Dribbble for how an app or page could look. Show the person a short note with 3 to 5 links, what you take from each and what you reject. Say plainly which pictures you really opened.
 
-### Step 3. Write the visual direction and stop
+### Step 3. Write the direction, then stop
 
-Write five lines: product, character, world, moment and signature. Use concrete details from the product, not generic style words. Compare it against a generic competitor design. Present the direction and wait for approval.
+Five lines, taken from the product and not from trends:
+
+- **Product:** what it does and for whom.
+- **Character:** two or three concrete words. Not clean, modern, sleek, minimal or premium, because they describe every template.
+- **World:** the real place, objects and materials around the product. The accent and images come from here.
+- **Moment:** the one place that gets rich colour or detail.
+- **Signature:** one small detail only this product would have.
+
+Compare it with what you would make for any similar product. If a part is the same, change that part. Then show it and wait for the person's answer, because a late change of direction means doing everything again.
 
 ## Steps 4 to 7. Design
 
-### Step 4. Plan structure
+### Step 4. Plan the structure
 
-For apps, list real destinations, choose tabs, push navigation, modal or sheet, and define Back behavior. For landing pages, choose one offer, audience and main action; include only sections needed to answer buyer questions.
+- **App:** list the real main places and decide the tabs. For each screen decide: tab, push, modal or sheet. Decide what Back does.
+- **Landing page:** one offer, one audience, one main action. Choose only the sections this buyer needs.
 
-### Step 5. Set tokens
+### Step 5. Set the tokens
 
-Use the token checklist in `references/quality-rules.md`. Every size, space and colour must come from a deliberate system.
+Use the token checklist in `references/quality-rules.md`. Every colour, size and space on a screen comes from this list.
 
-### Step 6. Run nine passes in order
+### Step 6. The nine passes, in this order
 
-Finish each pass across the whole screen before moving on.
+Finish one pass on the whole screen before the next. Spacing is first because everything reads differently once the rhythm is right. Words come before type and layout because the length of a headline decides its size.
 
-1. Spacing: 4/8 grid, consistent margins and row heights, native tap targets.
-2. Colour: semantic roles, one neutral family, three text roles and a deliberate accent. Design light and dark modes.
-3. Icons: one family, size and stroke. No emoji or decorative tinted icon containers.
-4. Words: specific, plain and factual. No generic greetings, hype or fake data.
-5. Type: platform/system styles for apps; a deliberate type family for web.
-6. Layout: clear hierarchy, thumb-reachable primary action and no equal-card default.
-7. Details: consistent radii, real navigation affordances, pressed/disabled/selected states and visible focus.
-8. Visuals: real product content, meaningful photos or charts.
-9. Motion: purposeful transitions, touch feedback and reduced-motion behavior. No unnecessary loops.
+| Pass | Mobile app | Landing page |
+|---|---|---|
+| 1. Spacing | 4 and 8 grid. One side margin, usually 16. Same kind of row, same height. Tap areas 44pt on iOS, 48dp on Android | 4 and 8 grid. Small gaps inside a group, larger between groups. One content width |
+| 2. Colour | Colour roles, one neutral family, three text roles, one accent. Light and dark both designed | Neutrals tinted toward the product's world, one accent, flat backgrounds, solid headline |
+| 3. Icons | One set, one weight, one size. No emoji, no sparkle, no tinted square behind every icon | Same, and usually fewer icons |
+| 4. Words | Plain and specific. No greeting headline, hype, exclamation marks or fake numbers | The headline says what it does and for whom. Only facts the person can prove |
+| 5. Type | System text styles that follow the user's text size. Few sizes, mostly regular weight | One family, or two that are clearly different, chosen for this product |
+| 6. Layout | Content starts at the top. One element leads. Main action within thumb reach. Not a stack of equal cards | First screen composed as a whole. One main button, one quiet second. Sections differ in size |
+| 7. Details | Inner corner = outer corner minus padding. Arrows only on rows that open a screen. Pressed, disabled and selected states | Same corner rule. Small colour change on hover. Visible keyboard focus |
+| 8. Visual | Real content: a photo, a well-made chart, the user's own data | The product itself, or one scene from its world |
+| 9. Motion | System transitions first, then touch feedback. Nothing loops without a reason | One planned entrance for the page, not one per section |
 
-For existing designs, list signs first. Fix only what needs fixing. Do not change good design merely to make it different.
+**If the design already exists,** list the signs first. Many signs: run all passes. A few: fix only those and keep the design. None: say so and leave it alone. Never change a good screen only to make it different.
 
 ### Step 7. Design every state
 
-Apps: loading, empty, error, offline, no permission, long text, large text and dark mode. Landing pages: field error, sending, sent, failure, mobile menu and slow images.
+- **App:** loading, empty, error, offline, no permission, long text, large text, dark mode.
+- **Landing page:** field error, sending, sent, send failed, menu open on a phone, slow images.
 
 ## Steps 8 and 9. Check
 
 ### Step 8. Quality rules
 
-Review `references/quality-rules.md`, including charts and product-specific requirements.
+Go through `references/quality-rules.md`. Use its chart table if there is a chart, and its product table for what this kind of product needs.
 
 ### Step 9. Final tests
 
-Run the name-swap test, cold-start lost-user test, remove-one-decoration test, real-device/browser checks where tools are available, and propose real-user testing. Clearly separate performed checks from recommended or unavailable checks.
+- **Name swap:** put another product's name on it. If it still fits, go back to step 3.
+- **Lost user:** open it cold. Is it clear where you are, what to do and how to go back?
+- **Remove one:** take away one decoration. If nothing is lost, leave it out.
+- **Real device:** app: one hand, large text, dark mode, keyboard open. Landing page: 390px wide and a large screen.
+- **Real people:** suggest about five people with three real tasks each. Watch and do not help. Note where they stop, fix that, then test again.
 
-## Specialist roles
+---
 
-- `agents/codex/ui-designer.md`: proposes the five-line direction, then delivers structure, tokens, components and states after approval.
-- `agents/codex/ui-ux-designer.md`: independent reviewer. Reports evidence and fixes only. Does not edit files.
-- `agents/codex/frontend-developer.md`: implements approved landing-page design in the existing stack.
+## The three agents
 
-The parent session owns all user communication and approvals. Provide each subagent only the context and references it needs. The designer must not review their own work. Do one review, apply agreed fixes, then do one second check. Small jobs do not need subagents. The specialist files in `agents/` remain the canonical detailed role descriptions.
+They are part of this skill, so starting them at these steps is what the person asked for. They start only after the brief is approved.
 
-## Missing tools
+| Agent | Used for | Its job |
+|---|---|---|
+| `agents/ui-designer.md` | Apps and landing pages | Proposes the look for step 3. After the yes, does steps 4 to 7 |
+| `agents/ui-ux-designer.md` | Apps and landing pages | Independent reviewer for steps 8 and 9, and for the audit of an existing design. Reports only |
+| `agents/frontend-developer.md` | Landing pages built in code | Builds the page after the look is approved, one section at a time |
 
-Continue with available tools. Do not assume Chrome, Figma, open-ui, image generation or animation-specific tools exist. Ask before downloading or installing dependencies. State limitations plainly.
+**Execution environment.** Read `HOST.md` for how this environment starts specialist roles and uses available tools. The design workflow and role responsibilities do not change between environments.
 
-## Final report
+**Rules for working with them**
+- All talking stays in the main chat. If an agent has a question, it returns it and you ask the person. An agent never approves anything.
+- The one who designs does not judge. Do not tell the reviewer what you think of the design.
+- One review, the fixes, one second check. Then show the result and anything still open.
+- Small jobs and small fixes do not need agents. Each one costs time and tokens.
+- If subagents are not available, read the corresponding agent file and do that role yourself.
+- For a Figma design, use the Figma tools in the main chat. `frontend-developer` is not used.
+- None of them writes native iOS or Android code. Do that in the main chat with `references/app.md`.
 
-Keep it short: what was made, key decisions, reviewer findings and fixes, checks performed, checks not performed, and unresolved items. Never fabricate validation.
+## If something is missing
+
+Tell the person what is missing and continue with what is there. A browser, Figma tools, open-ui, and the animation skills are helpful but not required. Their availability depends on the host. Do not assume Claude-specific tools exist in Codex; use available browser, MCP, or image-generation tools, and state what could not be accessed. Ask before downloading or installing anything.
+
+## The final report
+
+Keep it short: what was made, the decisions that shaped it, what the reviewer found and what changed, what you did **not** check, and what is still open. Report a check only if you really ran it. An honest "not tested on a phone" is more useful than a tick that is not true.
+
+
+## Execution environments
+
+The design workflow in this file is the single source of truth. Host-specific instructions belong in `HOST.md` and may explain how to invoke skills, delegate roles, access tools and install the package. They must not redefine or duplicate the design process.
