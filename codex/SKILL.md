@@ -70,9 +70,9 @@ What you think someone wants is usually less than what they really want. When yo
 - Start with open questions, with no list of sample answers. A list pushes people toward your ideas instead of theirs.
 - Ask in plain chat. Use a choice menu only for things that have names, such as iOS or Android, or when the person is stuck.
 - Build each question on the last answer, and say what the answer will change.
-- If they say "you decide", propose something concrete and mark it **my proposal**. A choice they never heard about is one they could not refuse.
+- If they say "you decide", propose something concrete and mark it **my proposal**. A choice they never heard about is one they could not refuse. "You decide the rest" hands you the choices, not the approval, so write the brief and stop as usual.
 - When a picture helps more than words, offer a rough sketch. Sketches are for talking, not for keeping.
-- Do not offer to skip the questions. If the person says "just do it", write your assumptions in a few lines and continue.
+- Do not offer to skip the questions. Only when the person clearly asks you not to stop, like "just do it" or "don't ask me", write your assumptions in a few lines and continue.
 
 **Example first message** for "design a home screen for my plant app":
 > If people open it to check whether anything needs water today, I would lead with that and keep everything else small. If they open it to enjoy their collection, it is a different screen. What do you want someone to do in the first few seconds?
@@ -93,7 +93,7 @@ This is a map, not a list to read aloud. Ask only what is still open.
 
 | Size | What to write |
 |---|---|
-| Small job, such as one screen | A few lines in the chat |
+| Small job, such as one screen or a logo animation | A few lines in the chat, together with the look from steps 2 and 3. Then stop for the yes |
 | Full app or landing page | One document: the reason, goals, what is not included, limits, the ways compared, their decisions, your proposals (marked), and what is left open |
 
 For a full app or page, run `references/builder-check.md` on the document first. Ask where to save it.
@@ -184,7 +184,7 @@ Go through `references/quality-rules.md`. Use its chart table if there is a char
 
 ## The three agents
 
-They are part of this skill, so starting them at these steps is what the person asked for. They start only after the brief is approved.
+They are part of this skill, so starting them at these steps is what the person asked for. They start only after the brief is approved. For a full app or a landing page, start each one as a real agent at its step. Reading its file and doing the job yourself is only for when subagents are not available, because then nobody looks with fresh eyes.
 
 | Agent | Used for | Its job |
 |---|---|---|
