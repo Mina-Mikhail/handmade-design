@@ -64,6 +64,10 @@ The second page has a weak point: on a wide screen it leaves a lot of empty spac
 
 ### A logo animation
 
+![The Crumb logo animation. A flat mound of dough rises into a loaf, three cuts open, and the name Crumb fades in.](docs/test-results/logo-animation.gif)
+
+The skill made this for the web, as one SVG file. The GIF is a recording of it, and it repeats only so that you can see it here. These are six moments of the same two seconds:
+
 ![Six moments of a two-second logo animation. A flat mound of dough rises into a loaf, three cuts open, and the name Crumb fades in.](docs/test-results/logo-animation.png)
 
 In Chrome, the last frame matches the original logo pixel for pixel. The name is still text and not shapes, because the test session was not allowed to run the script that converts it.
@@ -91,7 +95,7 @@ The pictures come from tests made before the workflow was split into `SKILL.md` 
 - A complete landing page after the split. Only the designer step was repeated
 - Real phones, Safari, Firefox, screen readers, and real users
 - Native Swift or Kotlin code, and designs in Figma
-- Lottie, GIF and video versions of a logo animation
+- Lottie, GIF and video files made by the skill itself
 - A complete design in Arabic, from the first question to the last check
 - The Codex and Antigravity packages, and other Claude models
 
