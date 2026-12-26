@@ -205,7 +205,7 @@ They are part of this skill, so starting them at these steps is what the person 
 
 ## If something is missing
 
-Tell the person what is missing and continue with what is there. A browser, Figma tools, open-ui, and the animation skills are helpful but not required. Their availability depends on the host. Do not assume Claude-specific tools exist in Codex; use available browser, MCP, or image-generation tools, and state what could not be accessed. Ask before downloading or installing anything.
+Tell the person what is missing and continue with what is there. A browser, Figma tools, open-ui, and the animation skills are helpful but not required. Their availability depends on the host. Do not assume a tool or integration is available just because another environment supports it. Use the tools available in the current environment, and state what could not be accessed. Ask before downloading or installing anything.
 
 ## The final report
 
