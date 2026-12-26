@@ -12,7 +12,7 @@ At the end, show the person a short note: 3 to 5 links, what you take from each,
 [github.com/21ar/open-ui](https://github.com/21ar/open-ui) is a library of recorded interactions from real apps, with a written guide for each one.
 
 **How to use it for each screen**
-1. Look up the app or the tag. Read single files from `https://raw.githubusercontent.com/21ar/open-ui/main/`: `APPS.md`, `browse/tags.md` or `guides/index.json`.
+1. Look up the category, the app or the tag. Fetch single files from `https://raw.githubusercontent.com/21ar/open-ui/main/`: `APPS.md` lists every app with its category, such as Finance, and `browse/tags.md` lists the interactions. `guides/index.json` holds only names, so a search for a subject like "budget" finds nothing there. If you could not read open-ui, say so in your note.
 2. Choose two examples: one close match, and one that handles a different problem.
 3. Read each `DESIGN.md` and look at its pictures. Note what starts the interaction, what stays still, how it ends and how it cancels.
 4. Adapt the pattern to this design, and name the references you used.
