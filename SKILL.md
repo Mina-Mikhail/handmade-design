@@ -201,6 +201,8 @@ They are part of this skill, so starting them at these steps is what the person 
 
 **How to start one in Codex.** Codex can delegate to subagents when the current session supports them. Read the matching file under `agents/codex/` and use its role as the subagent prompt. Include the approved brief, approved look, tokens, exact task, output path, and only the references needed for that task. Treat the subagent as an independent worker: it does not inherit the full conversation unless you pass the relevant context. If subagents are unavailable or delegation is disabled, perform the role yourself using the same agent file as a checklist.
 
+**How to start one in Codex.** Codex can delegate to subagents when the current session supports them. Read the matching file under `agents/codex/` and use its role as the subagent prompt. Pass the approved brief, approved look, tokens, exact task, output path and only the references needed for that task. A subagent does not automatically inherit the full conversation. If subagents are unavailable, perform the role yourself using its prompt as a checklist.
+
 **Rules for working with them**
 - All talking stays in the main chat. If an agent has a question, it returns it and you ask the person. An agent never approves anything.
 - The one who designs does not judge. Do not tell the reviewer what you think of the design.
@@ -230,3 +232,16 @@ This skill uses the Agent Skills format and works in Codex without a separate re
 - The canonical instructions remain in the root `SKILL.md`. The Codex package mirrors that file and the supporting `references/` and `agents/` directories.
 
 The Codex installation commands are in the README. See the current [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills) for discovery and invocation details.
+
+
+## Codex compatibility
+
+This skill uses the Agent Skills format and works in Codex.
+
+- Install the Codex package under `~/.agents/skills/handmade-design/` for personal use, or `<project>/.agents/skills/handmade-design/` for one project.
+- Invoke it in Codex with `$handmade-design`. Codex may also select it automatically when the request matches its description.
+- Codex discovers skills from `.agents/skills/` and `~/.agents/skills/`. Supporting files must remain beside `SKILL.md` so relative references work.
+- Codex role prompts are included in `agents/codex/`. Pass the approved brief and relevant context to each subagent. If delegation is not available, perform the role in the main session.
+- The `codex/` folder is a self-contained Codex package. The root files remain the canonical Claude Code package.
+
+See [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills) for current discovery and invocation behavior.
